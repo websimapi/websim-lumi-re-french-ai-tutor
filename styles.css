@@ -1,0 +1,100 @@
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Animations */
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+    100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+
+.avatar-pulse {
+    animation: pulse-ring 2s infinite;
+}
+
+.avatar-pulse.speaking {
+    animation: pulse-ring 0.5s infinite;
+    border-color: #4f46e5;
+}
+
+.message-enter {
+    animation: slideUpFade 0.3s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Game Styles */
+.game-card {
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.game-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.game-card.selected {
+    border-color: #4f46e5;
+    background-color: #eef2ff;
+}
+.game-card.correct {
+    border-color: #22c55e;
+    background-color: #f0fdf4;
+    animation: bounce 0.5s;
+}
+.game-card.incorrect {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Badge styles */
+.badge-locked {
+    filter: grayscale(100%) opacity(0.4);
+}
+.badge-unlocked {
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Mic active state */
+.mic-active {
+    background-color: #ef4444 !important;
+    animation: pulseMic 1.5s infinite;
+}
+
+@keyframes pulseMic {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
